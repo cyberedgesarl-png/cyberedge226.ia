@@ -1,75 +1,125 @@
+# Instructions d’adaptation pour GitHub
+
+Pour mettre ce projet sur GitHub, il faut une **structure complète React + Tailwind**. Voici les fichiers principaux à ajouter autour de ton composant :
+
+---
+
+### 📁 Structure du projet
+```
+mon-site-agence/
+│   package.json
+│   tailwind.config.js
+│   postcss.config.js
+│   vite.config.js (ou next.config.js si Next.js)
+│   index.html
+│
+└───src/
+    │   main.jsx
+    │   App.jsx
+    │   LandingPage.jsx   ← ton composant
+    │
+    └───styles/
+        │   index.css
+```
+
+---
+
+### 📄 package.json (exemple avec Vite + React)
+```json
+{
+  "name": "mon-site-agence",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.0",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.27",
+    "tailwindcss": "^3.3.3",
+    "vite": "^4.4.0"
+  }
+}
+```
+
+---
+
+### 📄 tailwind.config.js
+```js
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+```
+
+---
+
+### 📄 postcss.config.js
+```js
+export default {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+}
+```
+
+---
+
+### 📄 src/main.jsx
+```jsx
 import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './styles/index.css'
 
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+)
+```
 
-// Maquette React + Tailwind CSS pour une page d'accueil d'agence tech
-// Style : minimal, espace blanc, dégradés violets/bleus, typographie sans-serif
-// Dépendances optionnelles : shadcn/ui pour composants (Button, Card), lucide-react pour icônes
+---
 
+### 📄 src/App.jsx
+```jsx
+import React from 'react'
+import LandingPage from './LandingPage'
 
-export default function LandingPage() {
-return (
-<div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-white text-slate-800">
-{/* Header */}
-<header className="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
-<div className="flex items-center gap-4">
-<div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-600 to-pink-500 flex items-center justify-center text-white font-bold">A</div>
-<div className="text-lg font-semibold">Agence Tech</div>
-</div>
-<nav className="hidden md:flex items-center gap-6 text-sm font-medium">
-<a href="#" className="hover:text-indigo-600">Accueil</a>
-<a href="#expertise" className="hover:text-indigo-600">Innovation</a>
-<a href="#services" className="hover:text-indigo-600">Services</a>
-<a href="#carriere" className="hover:text-indigo-600">Carrière</a>
-<a href="#contact" className="px-4 py-2 rounded-md bg-indigo-600 text-white hover:bg-indigo-700">Contact</a>
-</nav>
-<button className="md:hidden p-2 rounded-md border">Menu</button>
-</header>
+export default function App() {
+  return <LandingPage />
+}
+```
 
+---
 
-{/* Hero */}
-<section className="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-2 gap-10 items-center">
-<div>
-<h1 className="text-4xl md:text-5xl font-extrabold leading-tight">Accélérons ensemble l'innovation digitale</h1>
-<p className="mt-6 text-lg text-slate-600">Conseil, design et ingénierie pour transformer vos idées en solutions concrètes : cloud, IA, cybersécurité et data.</p>
-<div className="mt-8 flex gap-4">
-<a href="#services" className="px-5 py-3 rounded-md bg-indigo-600 text-white font-semibold hover:bg-indigo-700">Nos services</a>
-<a href="#projets" className="px-5 py-3 rounded-md border border-slate-200 text-slate-700">Voir nos réalisations</a>
-</div>
+### 📄 src/styles/index.css
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
 
+---
 
-<div className="mt-10 grid grid-cols-3 gap-4 text-sm text-slate-500">
-<div className="flex flex-col gap-2">
-<div className="text-indigo-600 font-semibold">Cloud</div>
-<div>Migration, optimisation, coût maîtrisé</div>
-</div>
-<div className="flex flex-col gap-2">
-<div className="text-indigo-600 font-semibold">IA & Data</div>
-<div>Algorithmes, pipelines & visualisation</div>
-</div>
-<div className="flex flex-col gap-2">
-<div className="text-indigo-600 font-semibold">Cybersécurité</div>
-<div>Protection, audits, conformité</div>
-</div>
-</div>
-</div>
+👉 Avec ça, tu peux :
+1. `npm install`
+2. `npm run dev`
+3. Puis push ton repo sur GitHub (`git init`, `git add .`, `git commit -m "Init"`, `git remote add origin ...`, `git push`).
 
+---
 
-<div className="rounded-2xl overflow-hidden shadow-xl bg-gradient-to-br from-indigo-50 to-white p-8">
-{/* Placeholder illustration / mockup */}
-<div className="w-full h-64 bg-gradient-to-br from-indigo-500 to-pink-500 rounded-lg flex items-center justify-center text-white font-bold">Visuel futuriste (IA / Cloud)</div>
-</div>
-</section>
-
-
-{/* Expertise / Services */}
-<section id="expertise" className="max-w-7xl mx-auto px-6 py-12">
-<h2 className="text-2xl font-bold">Nos domaines d'expertise</h2>
-<p className="mt-2 text-slate-600">Solutions sur mesure pour les entreprises de toutes tailles.</p>
-
-
-<div id="services" className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-{[
-{title: 'Cloud', desc: 'Architecture, migration, FinOps'},
-{title: 'IA & Data', desc: 'Modèles, ETL, tableaux de bord'},
-{title: 'Cybersécurité', desc: 'Tests, SOC, conformité'},
-{title: 'Transformation', desc: 'Stratégie, produit, produit numérique'}
+Veux-tu que je génère directement **l’archive ZIP prête à uploader sur GitHub** (avec tous les fichiers déjà créés) ?
